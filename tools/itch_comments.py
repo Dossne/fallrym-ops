@@ -39,7 +39,8 @@ def get(url):
         except urllib.error.HTTPError as e:
             if e.code != 429: raise
             print(f'{url}: 429, retrying')
-    raise SystemExit('itch kept answering 429')
+    # still 429 after ~5 minutes: not our failure — skip this run quietly (a warning, exit 0, nothing committed); the next run collects
+    print('::warning::itch kept answering 429 — skipped, the next run will collect'); raise SystemExit(0)
 
 def collect(url):
     seen, posts, page = set(), [], url
